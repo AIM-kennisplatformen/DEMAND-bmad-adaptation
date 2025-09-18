@@ -4,7 +4,9 @@
 
 ## Instructions for Developer Agent
 
-Before marking a story as 'Review', please go through each item in this checklist. Report the status of each item (e.g., [x] Done, [ ] Not Done, [N/A] Not Applicable) and provide brief comments if necessary.
+Before marking a story issue as 'Review' (using project board status or labels), please go through each item in this checklist. Report the status of each item (e.g., [x] Done, [ ] Not Done, [N/A] Not Applicable) and provide brief comments if necessary.
+
+**Add DoD results as a comment to the story issue using**: `gh issue comment {issue_number} --body "DoD Checklist Results..."`
 
 [[LLM: INITIALIZATION INSTRUCTIONS - STORY DOD VALIDATION
 
@@ -27,8 +29,9 @@ The goal is quality delivery, not just checking boxes.]]
 1. **Requirements Met:**
 
    [[LLM: Be specific - list each requirement and whether it's complete]]
-   - [ ] All functional requirements specified in the story are implemented.
-   - [ ] All acceptance criteria defined in the story are met.
+   - [ ] All functional requirements specified in the story issue are implemented.
+   - [ ] All acceptance criteria defined in the story issue are met.
+   - [ ] All task sub-issues are completed and closed.
 
 2. **Coding Standards & Project Structure:**
 
@@ -58,16 +61,17 @@ The goal is quality delivery, not just checking boxes.]]
 5. **Story Administration:**
 
    [[LLM: Documentation helps the next developer. What should they know?]]
-   - [ ] All tasks within the story file are marked as complete.
-   - [ ] Any clarifications or decisions made during development are documented in the story file or linked appropriately.
-   - [ ] The story wrap up section has been completed with notes of changes or information relevant to the next story or overall project, the agent model that was primarily used during development, and the changelog of any changes is properly updated.
+   - [ ] All task sub-issues are marked as complete (closed).
+   - [ ] Any clarifications or decisions made during development are documented in issue comments.
+   - [ ] A development summary comment has been added with notes of changes or information relevant to the next story or overall project, the agent model that was primarily used during development, and the changelog of any changes.
+   - [ ] File list of modified/created files is documented in issue comments.
 
 6. **Dependencies, Build & Configuration:**
 
    [[LLM: Build issues block everyone. Ensure everything compiles and runs cleanly]]
    - [ ] Project builds successfully without errors.
    - [ ] Project linting passes
-   - [ ] Any new dependencies added were either pre-approved in the story requirements OR explicitly approved by the user during development (approval documented in story file).
+   - [ ] Any new dependencies added were either pre-approved in the story requirements OR explicitly approved by the user during development (approval documented in issue comments).
    - [ ] If new dependencies were added, they are recorded in the appropriate project files (e.g., `package.json`, `requirements.txt`) with justification.
    - [ ] No known security vulnerabilities introduced by newly added and approved dependencies.
    - [ ] If new environment variables or configurations were introduced by the story, they are documented and handled securely.
@@ -91,6 +95,12 @@ After completing the checklist:
 4. Note any challenges or learnings for future stories
 5. Confirm whether the story is truly ready for review
 
+Add this summary as a comment to the story issue, then update issue status:
+- If ready: `scripts/github/update-issue-status.sh {issue_number} "Review"` and add "ready-for-review" label
+- If not ready: Keep current status and add "dev-incomplete" label
+
 Be honest - it's better to flag issues now than have them discovered later.]]
 
 - [ ] I, the Developer Agent, confirm that all applicable items above have been addressed.
+- [ ] DoD checklist results have been added as an issue comment.
+- [ ] Issue status and labels have been updated appropriately.

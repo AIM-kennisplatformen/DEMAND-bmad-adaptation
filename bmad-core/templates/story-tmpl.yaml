@@ -4,9 +4,11 @@ template:
   name: Story Document
   version: 2.0
   output:
-    format: markdown
-    filename: docs/stories/{{epic_num}}.{{story_num}}.{{story_title_short}}.md
+    format: github-issue-body
+    script_call: "scripts/github/create-story-issue.sh {{epic_num}} \"Story {{epic_num}}.{{story_num}}: {{story_title_short}}\" \"{{rendered_body}}\" {{parent_epic_issue_num}}"
     title: "Story {{epic_num}}.{{story_num}}: {{story_title_short}}"
+    labels: ["story", "epic-{{epic_num}}", "draft"]
+    milestone: "Epic {{epic_num}}"
 
 workflow:
   mode: interactive
@@ -57,16 +59,25 @@ sections:
     instruction: |
       Break down the story into specific tasks and subtasks needed for implementation.
       Reference applicable acceptance criteria numbers where relevant.
+      
+      NOTE: In GitHub issues workflow, main tasks will be created as sub-issues.
+      Use this section for task descriptions that will become issue titles and bodies.
     template: |
-      - [ ] Task 1 (AC: # if applicable)
+      - [ ] Task 1: [Brief title] (AC: # if applicable)
+        - Description: [Detailed task description for sub-issue body]
         - [ ] Subtask1.1...
-      - [ ] Task 2 (AC: # if applicable)
+      - [ ] Task 2: [Brief title] (AC: # if applicable)
+        - Description: [Detailed task description for sub-issue body]
         - [ ] Subtask 2.1...
-      - [ ] Task 3 (AC: # if applicable)
+      - [ ] Task 3: [Brief title] (AC: # if applicable)
+        - Description: [Detailed task description for sub-issue body]
         - [ ] Subtask 3.1...
     elicit: true
     owner: scrum-master
     editors: [scrum-master, dev-agent]
+    post_process: |
+      For each main task, create sub-issue using:
+      scripts/github/create-task-issue.sh {{story_num}} "{{task_title}}" "{{task_description}}" {{story_issue_num}}
 
   - id: dev-notes
     title: Dev Notes
